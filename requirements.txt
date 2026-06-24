@@ -1,0 +1,44 @@
+# Core LangChain ecosystem (updated modular structure)
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langchain-mistralai
+
+# Vector Database
+chromadb
+
+# Embeddings & tokenization
+tiktoken
+
+# Environment variables
+python-dotenv
+
+# Document loaders & parsing
+pypdf
+unstructured
+beautifulsoup4
+
+# Text splitting
+nltk
+
+# API + UI (optional but useful)
+fastapi
+uvicorn
+streamlit
+
+# Utilities
+numpy
+pandas
+
+# HTTP requests
+requests
+
+# Optional: for better performance & async
+aiohttp
+
+# Optional: for HuggingFace embeddings fallback
+sentence-transformers
+
+# Optional: logging/debugging
+loguru
