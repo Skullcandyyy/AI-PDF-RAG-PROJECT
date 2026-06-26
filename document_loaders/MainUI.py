@@ -1,6 +1,7 @@
 import os
 import time
 import streamlit as st
+import streamlit.components.v1 as components
 from dotenv import load_dotenv
 from langchain_mistralai import ChatMistralAI
 from langchain_community.document_loaders import PyPDFLoader
@@ -53,6 +54,262 @@ header { visibility: hidden; height: 0; }
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover { background: #9f67ff; }
+
+/* ══════════════════════════════════════════════
+   METEOR SHOWER + SHOOTING STARS
+══════════════════════════════════════════════ */
+
+/* ── METEOR CONTAINER ── */
+.meteor-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* ── SHOOTING STAR BASE ── */
+.shooting-star {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 6px 2px rgba(255,255,255,0.8),
+        0 0 12px 4px rgba(180,140,255,0.6),
+        0 0 24px 8px rgba(124,58,237,0.3);
+    opacity: 0;
+}
+.shooting-star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 3px;
+    height: 1.5px;
+    border-radius: 100px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9));
+    animation: inherit;
+    animation-name: none;
+}
+
+/* ── METEOR BASE ── */
+.meteor {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+}
+.meteor::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 2px;
+    border-radius: 100px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), white);
+}
+
+/* ───── SHOOTING STARS (fast, thin, diagonal) ───── */
+
+.shooting-star-1 {
+    top: 8%;   left: 70%;
+    animation: shootStar1 8s ease-in-out infinite;
+    animation-delay: 0s;
+}
+.shooting-star-1::before { width: 180px; }
+
+.shooting-star-2 {
+    top: 20%;  left: 30%;
+    animation: shootStar2 11s ease-in-out infinite;
+    animation-delay: 3s;
+}
+.shooting-star-2::before { width: 140px; }
+
+.shooting-star-3 {
+    top: 5%;   left: 55%;
+    animation: shootStar3 9s ease-in-out infinite;
+    animation-delay: 6s;
+}
+.shooting-star-3::before { width: 200px; }
+
+.shooting-star-4 {
+    top: 35%;  left: 80%;
+    animation: shootStar4 13s ease-in-out infinite;
+    animation-delay: 1.5s;
+}
+.shooting-star-4::before { width: 120px; }
+
+.shooting-star-5 {
+    top: 12%;  left: 15%;
+    animation: shootStar5 10s ease-in-out infinite;
+    animation-delay: 8s;
+}
+.shooting-star-5::before { width: 160px; }
+
+.shooting-star-6 {
+    top: 3%;   left: 45%;
+    animation: shootStar1 7s ease-in-out infinite;
+    animation-delay: 4.5s;
+}
+.shooting-star-6::before { width: 220px; }
+
+/* Shooting star keyframes — diagonal top-right to bottom-left */
+@keyframes shootStar1 {
+    0%   { transform: translate(0, 0) rotate(-35deg) scaleX(0.3); opacity: 0; }
+    3%   { opacity: 1; }
+    8%   { transform: translate(-420px, 200px) rotate(-35deg) scaleX(1); opacity: 0; }
+    100% { transform: translate(-420px, 200px) rotate(-35deg); opacity: 0; }
+}
+@keyframes shootStar2 {
+    0%   { transform: translate(0, 0) rotate(-42deg) scaleX(0.3); opacity: 0; }
+    3%   { opacity: 0.9; }
+    7%   { transform: translate(-350px, 250px) rotate(-42deg) scaleX(1); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes shootStar3 {
+    0%   { transform: translate(0, 0) rotate(-28deg) scaleX(0.2); opacity: 0; }
+    2%   { opacity: 1; }
+    9%   { transform: translate(-520px, 180px) rotate(-28deg) scaleX(1); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes shootStar4 {
+    0%   { transform: translate(0, 0) rotate(-50deg) scaleX(0.3); opacity: 0; }
+    4%   { opacity: 0.85; }
+    10%  { transform: translate(-300px, 300px) rotate(-50deg) scaleX(1); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes shootStar5 {
+    0%   { transform: translate(0, 0) rotate(-30deg) scaleX(0.2); opacity: 0; }
+    3%   { opacity: 0.95; }
+    8%   { transform: translate(-400px, 220px) rotate(-30deg) scaleX(1); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ───── METEORS (slower, bigger, glowing fireballs) ───── */
+
+.meteor-1 {
+    width: 6px; height: 6px;
+    top: 2%;   left: 85%;
+    box-shadow: 0 0 10px 4px rgba(255,160,60,0.9), 0 0 30px 12px rgba(255,80,0,0.5), 0 0 60px 20px rgba(180,50,255,0.2);
+    background: #FFD580;
+    animation: meteor1 14s linear infinite;
+    animation-delay: 0s;
+}
+.meteor-1::before { width: 260px; height: 2px; background: linear-gradient(90deg, transparent, #FFD580, #FF6B35); }
+
+.meteor-2 {
+    width: 5px; height: 5px;
+    top: 10%;  left: 60%;
+    box-shadow: 0 0 8px 3px rgba(120,180,255,0.9), 0 0 25px 10px rgba(80,130,255,0.5);
+    background: #93C5FD;
+    animation: meteor2 18s linear infinite;
+    animation-delay: 4s;
+}
+.meteor-2::before { width: 200px; height: 1.5px; background: linear-gradient(90deg, transparent, #93C5FD); }
+
+.meteor-3 {
+    width: 7px; height: 7px;
+    top: 0%;   left: 40%;
+    box-shadow: 0 0 12px 5px rgba(200,100,255,0.9), 0 0 35px 15px rgba(150,50,255,0.4);
+    background: #C084FC;
+    animation: meteor3 20s linear infinite;
+    animation-delay: 8s;
+}
+.meteor-3::before { width: 300px; height: 2.5px; background: linear-gradient(90deg, transparent, #C084FC, #7C3AED); }
+
+.meteor-4 {
+    width: 4px; height: 4px;
+    top: 15%;  left: 90%;
+    box-shadow: 0 0 7px 3px rgba(100,220,200,0.9), 0 0 20px 8px rgba(6,182,212,0.4);
+    background: #67E8F9;
+    animation: meteor4 16s linear infinite;
+    animation-delay: 11s;
+}
+.meteor-4::before { width: 150px; height: 1.5px; background: linear-gradient(90deg, transparent, #67E8F9); }
+
+.meteor-5 {
+    width: 5px; height: 5px;
+    top: 5%;   left: 20%;
+    box-shadow: 0 0 9px 4px rgba(255,200,80,0.9), 0 0 28px 11px rgba(255,150,0,0.4);
+    background: #FCD34D;
+    animation: meteor5 22s linear infinite;
+    animation-delay: 2s;
+}
+.meteor-5::before { width: 230px; height: 2px; background: linear-gradient(90deg, transparent, #FCD34D); }
+
+/* Meteor keyframes — sweeping diagonal with rotation */
+@keyframes meteor1 {
+    0%   { transform: translate(0, 0) rotate(-40deg); opacity: 0; }
+    1%   { opacity: 1; }
+    20%  { transform: translate(-800px, 500px) rotate(-40deg); opacity: 0; }
+    100% { transform: translate(-800px, 500px); opacity: 0; }
+}
+@keyframes meteor2 {
+    0%   { transform: translate(0, 0) rotate(-35deg); opacity: 0; }
+    2%   { opacity: 0.9; }
+    18%  { transform: translate(-700px, 420px) rotate(-35deg); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes meteor3 {
+    0%   { transform: translate(0, 0) rotate(-45deg); opacity: 0; }
+    1.5% { opacity: 1; }
+    22%  { transform: translate(-900px, 600px) rotate(-45deg); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes meteor4 {
+    0%   { transform: translate(0, 0) rotate(-38deg); opacity: 0; }
+    2%   { opacity: 0.8; }
+    16%  { transform: translate(-600px, 380px) rotate(-38deg); opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes meteor5 {
+    0%   { transform: translate(0, 0) rotate(-32deg); opacity: 0; }
+    1.5% { opacity: 0.95; }
+    20%  { transform: translate(-750px, 460px) rotate(-32deg); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* ── STAR FIELD (tiny static dots) ── */
+.star-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: starTwinkle ease-in-out infinite;
+}
+.star:nth-child(1)  { width:1px; height:1px; top:5%;   left:12%; animation-duration:3s;  animation-delay:0.2s;  }
+.star:nth-child(2)  { width:2px; height:2px; top:8%;   left:35%; animation-duration:4s;  animation-delay:1s;    }
+.star:nth-child(3)  { width:1px; height:1px; top:15%;  left:58%; animation-duration:2.5s;animation-delay:0.5s;  }
+.star:nth-child(4)  { width:2px; height:2px; top:22%;  left:78%; animation-duration:5s;  animation-delay:2s;    }
+.star:nth-child(5)  { width:1px; height:1px; top:30%;  left:90%; animation-duration:3.5s;animation-delay:0.8s;  }
+.star:nth-child(6)  { width:1px; height:1px; top:3%;   left:48%; animation-duration:4.5s;animation-delay:1.5s;  }
+.star:nth-child(7)  { width:2px; height:2px; top:18%;  left:22%; animation-duration:3s;  animation-delay:2.5s;  }
+.star:nth-child(8)  { width:1px; height:1px; top:40%;  left:65%; animation-duration:6s;  animation-delay:0.3s;  }
+.star:nth-child(9)  { width:1px; height:1px; top:12%;  left:82%; animation-duration:4s;  animation-delay:3s;    }
+.star:nth-child(10) { width:2px; height:2px; top:45%;  left:8%;  animation-duration:3.5s;animation-delay:1.2s;  }
+.star:nth-child(11) { width:1px; height:1px; top:25%;  left:43%; animation-duration:5.5s;animation-delay:0.7s;  }
+.star:nth-child(12) { width:1px; height:1px; top:7%;   left:95%; animation-duration:3s;  animation-delay:2.2s;  }
+.star:nth-child(13) { width:2px; height:2px; top:55%;  left:30%; animation-duration:4s;  animation-delay:0.4s;  }
+.star:nth-child(14) { width:1px; height:1px; top:35%;  left:72%; animation-duration:2.8s;animation-delay:1.8s;  }
+.star:nth-child(15) { width:1px; height:1px; top:50%;  left:55%; animation-duration:5s;  animation-delay:3.5s;  }
+.star:nth-child(16) { width:2px; height:2px; top:60%;  left:18%; animation-duration:3.8s;animation-delay:0.9s;  }
+.star:nth-child(17) { width:1px; height:1px; top:20%;  left:5%;  animation-duration:4.2s;animation-delay:2.8s;  }
+.star:nth-child(18) { width:1px; height:1px; top:42%;  left:88%; animation-duration:3.2s;animation-delay:1.6s;  }
+.star:nth-child(19) { width:2px; height:2px; top:10%;  left:68%; animation-duration:6s;  animation-delay:0.1s;  }
+.star:nth-child(20) { width:1px; height:1px; top:32%;  left:25%; animation-duration:4.8s;animation-delay:3.2s;  }
+@keyframes starTwinkle {
+    0%,100% { opacity: 0.15; transform: scale(1); }
+    50%     { opacity: 0.9;  transform: scale(1.4); box-shadow: 0 0 4px 2px rgba(255,255,255,0.4); }
+}
 
 /* ── PARTICLES BACKGROUND ── */
 .particles-container {
@@ -431,10 +688,54 @@ header { visibility: hidden; height: 0; }
     transform: translateY(-1px);
 }
 
-/* ── PROGRESS / LOADING ── */
-.processing-container {
-    padding: 2rem 0;
+/* ── PROGRESS / LOADING MODAL ── */
+.processing-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(7, 11, 20, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
 }
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.processing-container {
+    width: 100%;
+    max-width: 550px;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+    z-index: 10000;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(124,58,237,0.25);
+}
+.pop-in {
+    animation: processPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+.processing-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    background-size: 200% 100%;
+    animation: progressShimmer 2s linear infinite;
+}
+@keyframes processPop {
+    0% { opacity: 0; transform: scale(0.9) translateY(40px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 .progress-bar-outer {
     width: 100%;
     height: 6px;
@@ -449,7 +750,7 @@ header { visibility: hidden; height: 0; }
     background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
     background-size: 200% 100%;
     animation: progressShimmer 2s linear infinite;
-    transition: width 0.5s ease;
+    transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 }
 @keyframes progressShimmer {
     0%   { background-position:200% 0; }
@@ -462,13 +763,19 @@ header { visibility: hidden; height: 0; }
     padding: 10px 0;
     font-size: 0.88rem;
     color: var(--text-secondary);
-    transition: all 0.3s ease;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateX(-5px);
+    opacity: 0.7;
 }
 .processing-step.active {
     color: var(--text-primary);
+    transform: translateX(5px) scale(1.02);
+    opacity: 1;
 }
 .processing-step.completed {
     color: var(--accent);
+    transform: translateX(0) scale(1);
+    opacity: 0.9;
 }
 .step-icon {
     width: 28px; height: 28px;
@@ -485,8 +792,9 @@ header { visibility: hidden; height: 0; }
 .processing-step.active .step-icon {
     background: rgba(124,58,237,0.2);
     border-color: rgba(124,58,237,0.4);
-    box-shadow: 0 0 12px rgba(124,58,237,0.2);
+    box-shadow: 0 0 15px rgba(124,58,237,0.3), 0 0 30px rgba(124,58,237,0.1);
     animation: stepPulse 1.5s ease-in-out infinite;
+    color: var(--primary-light);
 }
 .processing-step.completed .step-icon {
     background: rgba(34,197,94,0.15);
@@ -856,6 +1164,30 @@ def render_gradient_orbs():
     '''
 
 
+def render_meteors():
+    """Meteor shower + shooting stars + star field background layer"""
+    # star field
+    stars = "".join('<div class="star"></div>' for _ in range(20))
+    return f'''
+    <div class="star-field">{stars}</div>
+    <div class="meteor-container">
+        <!-- Shooting Stars (fast, thin) -->
+        <div class="shooting-star shooting-star-1"></div>
+        <div class="shooting-star shooting-star-2"></div>
+        <div class="shooting-star shooting-star-3"></div>
+        <div class="shooting-star shooting-star-4"></div>
+        <div class="shooting-star shooting-star-5"></div>
+        <div class="shooting-star shooting-star-6"></div>
+        <!-- Meteors (slow, glowing fireballs) -->
+        <div class="meteor meteor-1"></div>
+        <div class="meteor meteor-2"></div>
+        <div class="meteor meteor-3"></div>
+        <div class="meteor meteor-4"></div>
+        <div class="meteor meteor-5"></div>
+    </div>
+    '''
+
+
 def render_hero():
     """Landing header section"""
     return '''
@@ -987,10 +1319,17 @@ def render_processing_animation(active_step=0):
         "Generating summaries...",
         "Finalizing results..."
     ]
-    html = '<div class="processing-container">'
+    pop_class = " pop-in" if active_step == 0 else ""
+    
+    html = '<div class="processing-modal-overlay">'
+    html += f'<div class="processing-container{pop_class}">'
     html += '<div class="gradient-loader"></div>'
     html += '<div class="ai-thinking"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div>'
+    html += '<div style="text-align:center; font-weight:700; font-size:1.2rem; margin:1rem 0; color:var(--text-primary);">AI is Summarizing</div>'
     html += '<div class="progress-bar-outer"><div class="progress-bar-inner" style="width:' + str(min(20 + active_step * 20, 100)) + '%"></div></div>'
+    
+    # Wrap steps in a container for neat alignment
+    html += '<div style="max-width: 320px; margin: 0 auto; margin-top: 1.5rem;">'
     for i, step in enumerate(steps):
         if i < active_step:
             status = "completed"
@@ -999,7 +1338,10 @@ def render_processing_animation(active_step=0):
         else:
             status = "pending"
         html += render_processing_step(step, status)
-    html += '</div>'
+    html += '</div>' # end steps container
+    
+    html += '</div>' # end processing-container
+    html += '</div>' # end overlay
     return html
 
 
@@ -1201,6 +1543,7 @@ def main():
     # ── Background effects ──
     st.markdown(render_particles(), unsafe_allow_html=True)
     st.markdown(render_gradient_orbs(), unsafe_allow_html=True)
+    st.markdown(render_meteors(), unsafe_allow_html=True)
 
     # ── Initialize session state ──
     if "uploaded_file" not in st.session_state:
@@ -1225,6 +1568,30 @@ def main():
         # Upload section
         st.markdown('<div class="sidebar-section-title">Upload Document</div>', unsafe_allow_html=True)
         st.markdown(render_upload_zone(), unsafe_allow_html=True)
+
+        components.html(
+            """
+            <script>
+            // We use parent.document because components.html creates an iframe
+            const doc = window.parent.document;
+            const uploadZones = doc.querySelectorAll('.upload-zone');
+            
+            uploadZones.forEach(zone => {
+                // To avoid multiple listeners if re-run, check a flag
+                if (!zone.dataset.listenerAdded) {
+                    zone.dataset.listenerAdded = 'true';
+                    zone.addEventListener('click', () => {
+                        const fileInput = doc.querySelector('input[type="file"]');
+                        if (fileInput) {
+                            fileInput.click();
+                        }
+                    });
+                }
+            });
+            </script>
+            """,
+            height=0, width=0
+        )
 
         # Hidden file uploader (triggered by the custom upload zone click)
         # We use a visible but styled uploader as a fallback
